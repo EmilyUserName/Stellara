@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Big Three Calculator: Sun, Moon &amp; Rising Sign Reading | Stellara</title>
+  <meta name="description" content="Find your sun, moon, and rising sign for free and read what the three of them say about you together. Enter your birth date, time, and city. No account needed." />
+  <link rel="canonical" href="https://stellara-horoscope.com/big-three" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Big Three Calculator: Sun, Moon &amp; Rising Sign Reading | Stellara" />
+  <meta property="og:description" content="Find your sun, moon, and rising sign for free and read what they say about you together." />
+  <meta property="og:url" content="https://stellara-horoscope.com/big-three" />
+  <meta property="og:site_name" content="Stellara" />
+  <meta property="og:image" content="https://stellara-horoscope.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Big Three Calculator | Stellara" />
+  <meta name="twitter:description" content="Find your sun, moon, and rising sign for free and read what they say about you together." />
+  <meta name="twitter:image" content="https://stellara-horoscope.com/og-image.png" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=41" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the Big Three in astrology?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Big Three are your sun sign, moon sign, and rising sign. The sun is your core identity, the moon is your inner emotional life, and the rising sign is how other people first see you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need my birth time to find my Big Three?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You need your birth time for an accurate rising sign, because the rising sign changes about every two hours. Your sun and moon signs can be found without it, though the moon changes sign every two to three days, so people born near a sign change should check their time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Big Three calculator free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It is free and needs no account or email."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .b3-form { max-width: 420px; margin: 0 auto; }
+    .trial-form-group { margin-bottom: 14px; }
+    .trial-form-group label { display: block; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); margin-bottom: 6px; }
+    .trial-form-group input { width: 100%; box-sizing: border-box; background: rgba(143,168,200,0.07); border: 1px solid rgba(143,168,200,0.2); border-radius: 10px; padding: 13px 16px; font-size: 15px; font-family: 'Barlow', sans-serif; color: var(--silver-light); outline: none; transition: border-color 0.2s; }
+    .trial-form-group input:focus { border-color: rgba(143,168,200,0.5); }
+    .trial-form-group input::placeholder { color: rgba(143,168,200,0.4); }
+    .trial-form-group input[type="date"]::-webkit-calendar-picker-indicator,
+    .trial-form-group input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(0.6); cursor: pointer; }
+    .trial-field-note { font-size: 12px; color: var(--silver); opacity: 0.7; margin: 5px 0 0; }
+    .trial-btn-submit { width: 100%; margin-top: 8px; padding: 15px; background: linear-gradient(135deg, rgba(200,169,110,0.22), rgba(180,149,90,0.12)); border: 1px solid rgba(200,169,110,0.6); border-radius: 12px; color: var(--gold); font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+    .trial-btn-submit:hover:not(:disabled) { background: linear-gradient(135deg,rgba(200,169,110,0.32),rgba(180,149,90,0.2)); border-color: rgba(200,169,110,0.9); }
+    .trial-btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .trial-error-msg { font-size: 13px; color: #e87070; text-align: center; margin-top: 10px; display: none; }
+    .trial-city-wrap { position: relative; }
+    .trial-city-dropdown { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 5; background: #0a1526; border: 1px solid rgba(143,168,200,0.35); border-top: none; border-radius: 0 0 10px 10px; }
+    .trial-city-dropdown.active { display: block; }
+    .trial-city-item { padding: 11px 16px; font-size: 14px; color: #fff; cursor: pointer; }
+    .trial-city-item:hover { color: var(--gold); background: rgba(143,168,200,0.08); }
+
+    #b3-result { display: none; }
+    .b3-headline { font-family: Georgia, serif; font-size: 24px; font-weight: 400; color: var(--silver-light); text-align: center; line-height: 1.4; margin: 0 0 28px; }
+    .b3-card { background: #0e1e40; border: 1px solid rgba(143,168,200,0.2); border-radius: 14px; padding: 22px 24px; margin-bottom: 14px; }
+    .b3-card-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .b3-card-sign { font-family: Georgia, serif; font-size: 22px; color: var(--silver-light); margin-bottom: 10px; }
+    .b3-card-text { font-size: 15px; line-height: 1.7; color: var(--silver); margin: 0; }
+    .b3-note { font-size: 13px; color: var(--silver); opacity: 0.8; text-align: center; line-height: 1.6; margin: 12px 0; }
+    .b3-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    .b3-btn { padding: 11px 22px; background: transparent; border: 1px solid rgba(143,168,200,0.4); border-radius: 10px; color: var(--silver-light); font-family: 'Barlow', sans-serif; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+    .b3-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .b3-faq h3 { font-family: Georgia, serif; font-size: 17px; font-weight: 400; color: var(--silver-light); margin: 22px 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="starfield"></div>
+
+  <div class="seo-wrap">
+
+    <nav class="seo-nav">
+      <a href="/" class="seo-nav-brand">✦ stellara</a>
+      <a href="/trial" class="seo-nav-cta">Start Free Trial</a>
+    </nav>
+
+    <header class="seo-sign-hero">
+      <div class="seo-sign-symbol" style="font-size:40px;">✦</div>
+      <h1 style="font-size:32px;">Your Big Three: Sun, Moon &amp; Rising</h1>
+      <p class="seo-sign-dates" style="font-size:15px;letter-spacing:0.04em;">Free. No account. Takes a minute.</p>
+    </header>
+
+    <section id="b3-form-section">
+      <form id="b3-form" class="b3-form" novalidate>
+        <div class="trial-form-group">
+          <label for="birthDate">Date of birth</label>
+          <input type="date" id="birthDate" name="birthDate" required />
+        </div>
+        <div class="trial-form-group">
+          <label for="birthTime">Time of birth <span style="font-weight:400;opacity:0.6;">(needed for rising sign)</span></label>
+          <input type="time" id="birthTime" name="birthTime" />
+          <p class="trial-field-note">Check your birth certificate. Leave blank if unknown and you will get your sun and moon.</p>
+        </div>
+        <div class="trial-form-group">
+          <label for="birthCity">City of birth</label>
+          <div class="trial-city-wrap">
+            <input type="text" id="birthCity" name="birthCity" placeholder="e.g. Portland, Maine" required autocomplete="off" />
+            <div class="trial-city-dropdown" id="cityDropdown"></div>
+          </div>
+        </div>
+        <button type="submit" class="trial-btn-submit" id="submit-btn">Find My Big Three</button>
+        <p class="trial-error-msg" id="error-msg"></p>
+      </form>
+    </section>
+
+    <section id="b3-result" aria-live="polite">
+      <h2 class="b3-headline" id="b3-headline"></h2>
+      <div class="b3-card"><div class="b3-card-label">☀&#xFE0E; Sun · Who you are</div><div class="b3-card-sign" id="b3-sun-sign"></div><p class="b3-card-text" id="b3-sun-text"></p></div>
+      <div class="b3-card"><div class="b3-card-label">☽&#xFE0E; Moon · How you feel</div><div class="b3-card-sign" id="b3-moon-sign"></div><p class="b3-card-text" id="b3-moon-text"></p></div>
+      <div class="b3-card" id="b3-rising-card"><div class="b3-card-label">↑ Rising · How you come across</div><div class="b3-card-sign" id="b3-rising-sign"></div><p class="b3-card-text" id="b3-rising-text"></p></div>
+      <p class="b3-note" id="b3-note"></p>
+      <div class="b3-actions">
+        <button type="button" class="b3-btn" id="b3-share">Share my Big Three</button>
+        <button type="button" class="b3-btn" id="b3-again">Try another birth date</button>
+      </div>
+    </section>
+
+    <div class="seo-divider"></div>
+
+    <section class="seo-cta-section">
+      <h2>This is the short version</h2>
+      <p>Your Big Three is the start of your chart. Stellara reads the rest: your planets, houses, and today's sky, and writes a daily reading for your exact chart. Try it free for 7 days.</p>
+      <a href="/trial" class="seo-cta-btn">Start Your 7-Day Free Trial</a>
+      <div class="seo-cta-note">No credit card required</div>
+    </section>
+
+    <div class="seo-divider"></div>
+
+    <section class="seo-about-section b3-faq">
+      <div class="seo-section-label">The basics</div>
+      <h2 class="seo-section-title">What Are the Big Three?</h2>
+      <p class="seo-about-text">In astrology, three placements in your birth chart shape most of how you are described. Your sun sign is your core identity and what drives you. Your moon sign is your emotional life, what you need to feel safe. Your rising sign, also called your ascendant, is the sign that was coming up over the eastern horizon when you were born, and it shapes how other people first experience you.</p>
+      <p class="seo-about-text">Most people only know their sun sign. Reading all three together explains why two people with the same sun sign can feel so different.</p>
+
+      <h3>Do I need my birth time?</h3>
+      <p class="seo-about-text">For your rising sign, yes. It changes roughly every two hours, so an hour or two of error can change the answer. Your sun sign needs only the date, and your moon sign needs the date and ideally the time, since the moon changes sign every two to three days.</p>
+
+      <h3>Is it really free?</h3>
+      <p class="seo-about-text">Yes. There is no account and no email to enter. Your birth details are only used to work out your signs, and nothing is saved to an account.</p>
+    </section>
+
+    <div class="seo-divider"></div>
+
+    <nav class="seo-sign-nav" aria-label="Browse horoscopes by sign">
+      <div class="seo-sign-nav-label">Or browse by sign</div>
+      <div class="seo-sign-nav-links">
+        <a href="/daily-horoscope/aries">Aries</a>
+        <a href="/daily-horoscope/taurus">Taurus</a>
+        <a href="/daily-horoscope/gemini">Gemini</a>
+        <a href="/daily-horoscope/cancer">Cancer</a>
+        <a href="/daily-horoscope/leo">Leo</a>
+        <a href="/daily-horoscope/virgo">Virgo</a>
+        <a href="/daily-horoscope/libra">Libra</a>
+        <a href="/daily-horoscope/scorpio">Scorpio</a>
+        <a href="/daily-horoscope/sagittarius">Sagittarius</a>
+        <a href="/daily-horoscope/capricorn">Capricorn</a>
+        <a href="/daily-horoscope/aquarius">Aquarius</a>
+        <a href="/daily-horoscope/pisces">Pisces</a>
+      </div>
+    </nav>
+
+    <footer class="seo-footer">
+      <a href="/">← Back to Stellara</a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+      const $ = (id) => document.getElementById(id);
+      let TEXT = null;
+
+      async function loadText() {
+        if (TEXT) return TEXT;
+        const res = await fetch('/data/big-three.json');
+        if (!res.ok) throw new Error('Could not load readings.');
+        TEXT = await res.json();
+        return TEXT;
+      }
+
+      function showResult(sun, moon, rising) {
+        $('b3-headline').textContent = rising
+          ? sun + ' sun, ' + moon + ' moon, ' + rising + ' rising'
+          : sun + ' sun, ' + moon + ' moon';
+        $('b3-sun-sign').textContent = sun;
+        $('b3-sun-text').textContent = TEXT.sun[sun];
+        $('b3-moon-sign').textContent = moon;
+        $('b3-moon-text').textContent = TEXT.moon[moon];
+        if (rising) {
+          $('b3-rising-card').style.display = '';
+          $('b3-rising-sign').textContent = rising;
+          $('b3-rising-text').textContent = TEXT.rising[rising];
+          $('b3-note').textContent = 'Together, your sun is who you are, your moon is how you feel, and your rising is the first thing people notice.';
+        } else {
+          $('b3-rising-card').style.display = 'none';
+          $('b3-note').textContent = 'Add your birth time to find your rising sign, the third of your Big Three.';
+        }
+        $('b3-form-section').style.display = 'none';
+        $('b3-result').style.display = 'block';
+        document.title = (rising ? sun + ' Sun, ' + moon + ' Moon, ' + rising + ' Rising' : sun + ' Sun, ' + moon + ' Moon') + ' | Stellara';
+        $('b3-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function shareUrl(sun, moon, rising) {
+        const p = new URLSearchParams({ sun: sun, moon: moon });
+        if (rising) p.set('rising', rising);
+        return location.origin + '/big-three?' + p.toString();
+      }
+
+      // Show a shared result straight from the link. Only sign names are in the URL, never birth details.
+      (async function fromUrl() {
+        const q = new URLSearchParams(location.search);
+        const sun = q.get('sun'), moon = q.get('moon'), rising = q.get('rising');
+        if (!SIGNS.includes(sun) || !SIGNS.includes(moon)) return;
+        if (rising && !SIGNS.includes(rising)) return;
+        try { await loadText(); showResult(sun, moon, rising || null); } catch (_) {}
+      })();
+
+      $('b3-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const btn = $('submit-btn'), errorEl = $('error-msg');
+        const birthDate = $('birthDate').value;
+        const birthTime = $('birthTime').value || null;
+        const birthCity = $('birthCity').value.trim();
+        errorEl.style.display = 'none';
+        if (!birthDate || !birthCity) {
+          errorEl.textContent = 'Please enter your birth date and city.';
+          errorEl.style.display = 'block';
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Reading the sky…';
+        try {
+          const [res] = await Promise.all([
+            fetch('/api/calculate-chart', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ birthDate, birthTime, birthCity }),
+            }),
+            loadText(),
+          ]);
+          if (res.status === 404) throw new Error('We could not find that city. Try adding the state or country.');
+          if (!res.ok) throw new Error('Something went wrong. Please try again in a moment.');
+          const chart = await res.json();
+          if (!SIGNS.includes(chart.sun) || !SIGNS.includes(chart.moon)) throw new Error('Something went wrong. Please try again.');
+          const rising = birthTime && SIGNS.includes(chart.rising) ? chart.rising : null;
+          window.__b3 = { sun: chart.sun, moon: chart.moon, rising: rising };
+          showResult(chart.sun, chart.moon, rising);
+        } catch (err) {
+          errorEl.textContent = err.message || 'Something went wrong. Please try again.';
+          errorEl.style.display = 'block';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Find My Big Three';
+        }
+      });
+
+      $('b3-share').addEventListener('click', async function () {
+        const cur = window.__b3 || (function () {
+          const q = new URLSearchParams(location.search);
+          return { sun: q.get('sun'), moon: q.get('moon'), rising: q.get('rising') };
+        })();
+        if (!cur.sun || !cur.moon) return;
+        const url = shareUrl(cur.sun, cur.moon, cur.rising);
+        const text = 'My Big Three: ' + cur.sun + ' sun, ' + cur.moon + ' moon' + (cur.rising ? ', ' + cur.rising + ' rising' : '') + '. Find yours:';
+        try {
+          if (navigator.share) { await navigator.share({ title: 'My Big Three', text: text, url: url }); return; }
+          await navigator.clipboard.writeText(text + ' ' + url);
+          this.textContent = 'Link copied';
+          setTimeout(() => { this.textContent = 'Share my Big Three'; }, 2000);
+        } catch (_) {}
+      });
+
+      $('b3-again').addEventListener('click', function () {
+        history.replaceState(null, '', '/big-three');
+        window.__b3 = null;
+        $('b3-result').style.display = 'none';
+        $('b3-form-section').style.display = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // City autocomplete (same behavior as the trial page)
+      (function () {
+        const input = $('birthCity'), dropdown = $('cityDropdown');
+        let timer = null, skipNext = false;
+        input.addEventListener('input', () => {
+          if (skipNext) { skipNext = false; return; }
+          clearTimeout(timer);
+          const q = input.value.trim();
+          if (q.length < 2) { close(); return; }
+          timer = setTimeout(() => fetchSuggestions(q), 350);
+        });
+        document.addEventListener('click', (e) => { if (!input.parentNode.contains(e.target)) close(); });
+        async function fetchSuggestions(q) {
+          try {
+            const res = await fetch('/api/geocode?city=' + encodeURIComponent(q) + '&autocomplete=true');
+            if (!res.ok) { close(); return; }
+            render(await res.json());
+          } catch (_) { close(); }
+        }
+        function format(addr) {
+          const city = addr.city || addr.town || addr.village || addr.municipality || addr.county || '';
+          return [city, addr.state || addr.region || '', addr.country || ''].filter(Boolean).join(', ');
+        }
+        function render(results) {
+          dropdown.innerHTML = '';
+          const seen = new Set();
+          results.forEach(r => {
+            const label = format(r.address);
+            if (!label || seen.has(label)) return;
+            seen.add(label);
+            const item = document.createElement('div');
+            item.className = 'trial-city-item';
+            item.textContent = label;
+            item.addEventListener('mousedown', (e) => { e.preventDefault(); skipNext = true; input.value = label; close(); });
+            dropdown.appendChild(item);
+          });
+          dropdown.classList.toggle('active', dropdown.children.length > 0);
+        }
+        function close() { dropdown.classList.remove('active'); dropdown.innerHTML = ''; }
+      })();
+    })();
+  </script>
+</body>
+</html>

@@ -175,7 +175,7 @@ async function sendWelcomeEmail({ name, email, userId }) {
   const subject = `${name}, your 7-day Pro access is live ✦`;
 
   const features = [
-    ['15 topic readings', 'Love, career, money, purpose, and more — each one written for your exact chart.'],
+    ['13 topic readings', 'Love, career, money, purpose, and more — each one written for your exact chart.'],
     ['Daily morning reading', 'A personalized forecast in your inbox every morning, calibrated to the day\'s sky.'],
     ['Your chart vs. today\'s sky', 'Toggle between what your natal chart says and what\'s happening right now.'],
     ['4 reading styles', 'Choose psychological depth, spiritual guidance, modern coaching, or classical tradition.'],

@@ -1,0 +1,44 @@
+{
+  "sun": {
+    "Aries": "You run on initiative. You would rather try something and adjust than wait for a perfect plan, and people tend to follow your energy whether you meant to lead or not. Your growth edge is finishing what you start, and slowing down enough to notice who is keeping up.",
+    "Taurus": "You build things that last. Steady, sensory, and stubborn in the best sense, you trust what you can see and touch and you hold your ground when others rush. Your growth edge is telling the difference between loyalty to what works and staying put out of habit.",
+    "Gemini": "Your mind is your engine. You pick up ideas fast, connect things nobody else linked, and you need variety to stay interested. Your growth edge is depth: choosing a few things to stay with long enough that they change you.",
+    "Cancer": "You protect what you love. You read people's moods before they speak, and you make a home wherever you go. Your strength is care and memory. Your growth edge is letting yourself be looked after too.",
+    "Leo": "You are here to be seen and to give. Warm, generous, and proud, you light up a room and you need your effort noticed. Your growth edge is trusting that you matter when no one is clapping.",
+    "Virgo": "You make things better. You notice what is off, fix it quietly, and take real pride in doing the work well. Your growth edge is turning the critical voice down so it stops aiming at you.",
+    "Libra": "You look for balance. Fair-minded and charming, you see every side and you want harmony around you. Your growth edge is saying what you want out loud before you have checked what everyone else wants.",
+    "Scorpio": "You go to the center of things. You feel intensely, notice what people hide, and you do nothing halfway. Your growth edge is trust: letting people in without testing them first.",
+    "Sagittarius": "You need room to explore. Optimistic, blunt, and curious, you chase meaning, travel, and big questions. Your growth edge is staying put long enough to follow through when the novelty fades.",
+    "Capricorn": "You play the long game. Disciplined and dry-witted, you take responsibility early and you climb steadily. Your growth edge is rest: accepting that you are allowed to stop proving yourself.",
+    "Aquarius": "You think for yourself. Independent and original, you care about ideas, fairness, and the bigger picture, and you do not mind being the odd one out. Your growth edge is letting individuals close, not only causes.",
+    "Pisces": "You feel everything and imagine what could be. Gentle, intuitive, and creative, you absorb the mood around you and turn it into art or care. Your growth edge is boundaries: knowing which feelings are yours."
+  },
+  "moon": {
+    "Aries": "Inside, you feel things fast and want to act on them. You need freedom and a little challenge to feel okay, and you calm down by moving. Your anger passes quickly, so tell people that.",
+    "Taurus": "Inside, you need calm, comfort, and routine. Good food, a quiet home, and familiar people settle you. Change feels like a threat until you have had time to get used to it.",
+    "Gemini": "Inside, you process feelings by talking and thinking about them. You need conversation and variety, and silence can make you anxious. Writing things down helps you find out what you actually feel.",
+    "Cancer": "Inside, you feel deeply and remember everything. You need to feel safe before you open up, and you recharge at home. Your moods are real and they pass, so give them a day.",
+    "Leo": "Inside, you need warmth and appreciation to feel secure. You are loyal and loving, and a little hurt when your effort goes unseen. Ask for the praise you need instead of waiting for it.",
+    "Virgo": "Inside, you settle by being useful and having a plan. Worry is your default under stress, and routine soothes it. Caring for others does not have to be perfect to count.",
+    "Libra": "Inside, you need peace and good company. Conflict drains you, so you may smooth things over and bury your own side. You feel best when your surroundings and relationships are in balance.",
+    "Scorpio": "Inside, you feel with total intensity and show very little of it. You need loyalty and privacy, and you do not forget a betrayal. Letting one safe person see the real you changes a lot.",
+    "Sagittarius": "Inside, you need space, honesty, and something to look forward to. Being cooped up makes you restless and gloomy. Humor gets you through hard feelings, but let some of them be serious too.",
+    "Capricorn": "Inside, you keep a tight lid on feelings and handle them privately. You feel secure when you are competent and prepared. You are softer than you let on, and it is okay to say so.",
+    "Aquarius": "Inside, you need independence and room to think. You can feel detached from emotions and process them from a distance. The friends who respect your space are the ones who stay close.",
+    "Pisces": "Inside, you are a sponge. You feel other people's moods as your own, and you need quiet, water, music, or art to reset. Alone time is not selfish, it is maintenance."
+  },
+  "rising": {
+    "Aries": "People see someone direct, energetic, and ready. You come across as confident and a little intense, and you walk into rooms as if you belong. Strangers often read you as bolder than you feel.",
+    "Taurus": "People see someone calm, grounded, and pleasant to be around. You come across as steady and unhurried, with a quiet presence. Others may read you as stubborn before they see how warm you are.",
+    "Gemini": "People see someone quick, curious, and talkative. You come across as friendly and youthful, always asking or noticing something. Others may assume you are lighter than you are.",
+    "Cancer": "People see someone gentle, protective, and a bit guarded. You come across as caring, and you size people up before you open up. Others often end up telling you their problems.",
+    "Leo": "People see someone warm, confident, and hard to miss. You come across with presence and a bit of flair, and people notice when you enter. Others may assume you are more sure of yourself than you feel.",
+    "Virgo": "People see someone composed, observant, and helpful. You come across as modest and sharp, tidy in how you present. Others may find you reserved until you relax.",
+    "Libra": "People see someone charming, graceful, and easy to talk to. You come across as polished and considerate, and you smooth the room. Others may not realize how firm your opinions are.",
+    "Scorpio": "People see someone magnetic, intense, and hard to read. You come across as private and watchful, and your gaze lands. Others may find you intimidating until they know you.",
+    "Sagittarius": "People see someone upbeat, open, and adventurous. You come across as friendly and direct, with a big laugh. Others may take your bluntness as carelessness, though you rarely mean it that way.",
+    "Capricorn": "People see someone serious, capable, and self-possessed. You come across as older than your years, reserved and reliable. Others may need time to see your dry sense of humor.",
+    "Aquarius": "People see someone cool, original, and a little unconventional. You come across as friendly but detached, with a style of your own. Others may find you hard to pin down.",
+    "Pisces": "People see someone soft, dreamy, and kind. You come across as gentle with a faraway look, and people feel at ease with you. Others may mistake your sensitivity for vagueness."
+  }
+}

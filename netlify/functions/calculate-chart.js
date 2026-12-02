@@ -213,7 +213,19 @@ function localToUTC(birthDate, birthTime, timeZone) {
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method Not Allowed' };
 
-  const { birthDate, birthTime, birthCity } = JSON.parse(event.body);
+  let birthDate, birthTime, birthCity;
+  try {
+    ({ birthDate, birthTime, birthCity } = JSON.parse(event.body));
+  } catch (_) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid request.' }) };
+  }
+  if (
+    typeof birthDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate) ||
+    (birthTime && !/^\d{2}:\d{2}$/.test(birthTime)) ||
+    typeof birthCity !== 'string' || !birthCity.trim() || birthCity.length > 200
+  ) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid request.' }) };
+  }
 
   // 1. Geocode city
   const geoRes  = await fetch(
@@ -281,7 +293,6 @@ exports.handler = async function (event) {
     jupiter:    astroTime ? natalPlanetSign('Jupiter', astroTime) : null,
     saturn:     astroTime ? natalPlanetSign('Saturn',  astroTime) : null,
   };
-  console.log('[calculate-chart]', { birthDate, birthTime, birthCity, lat, lon, jd, sunLon, moonLon, ascLon, nodeLon, mcLon, result });
 
   return {
     statusCode: 200,
